@@ -1,26 +1,20 @@
 [
   {
-    "listing": "/oss/opensource.html",
-    "items": []
+    "listing": "/index.html",
+    "items": [
+      "/blog/posts/feed-forward-3d/index.html",
+      "/blog/posts/bulk-inference-cost/index.html",
+      "/blog/posts/stripe-connect-standard/index.html",
+      "/blog/posts/novel-view-synthesis-walkthroughs/index.html",
+      "/blog/posts/hybrid-deterministic-llm/index.html",
+      "/blog/posts/evaluation-gates/index.html",
+      "/blog/posts/arhome/index.html"
+    ]
   },
   {
     "listing": "/notes/index.html",
     "items": [
-      "/notes/cuda.html",
-      "/notes/concurrency.html",
-      "/notes/video_editing.html"
-    ]
-  },
-  {
-    "listing": "/index.html",
-    "items": [
-      "/blog/posts/arhome/index.html"
-    ]
-  },
-  {
-    "listing": "/blog/secret.html",
-    "items": [
-      "/blog/posts/arhome/index.html"
+      "/notes/local-llms.html"
     ]
   }
 ]

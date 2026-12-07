@@ -5,23 +5,273 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/" 
       version="2.0">
 <channel>
-<title>Logans&#39;s Blog</title>
-<link>http://blog.logansparker.com/index.html</link>
+<title>Logan Parker</title>
+<link>http://blog.logansparker.com/</link>
 <atom:link href="http://blog.logansparker.com/index.xml" rel="self" type="application/rss+xml"/>
-<description>A collection of technical blogs and talks on machine learning and data science.</description>
+<description>Writing on computer vision, 3D reconstruction, applied AI, and building products.</description>
 <image>
 <url>http://blog.logansparker.com/quarto.png</url>
-<title>Logans&#39;s Blog</title>
-<link>http://blog.logansparker.com/index.html</link>
+<title>Logan Parker</title>
+<link>http://blog.logansparker.com/</link>
 <height>86</height>
 <width>144</width>
 </image>
-<generator>quarto-1.3.450</generator>
-<lastBuildDate>Sat, 07 May 2022 04:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Mon, 07 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Feed-forward 3D reconstruction: why a single network pass changes the game</title>
+  <link>http://blog.logansparker.com/blog/posts/feed-forward-3d/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Classic 3D reconstruction pipelines, such as structure from motion followed by multi-view stereo or per-scene optimization, solve a fresh optimization problem for every scene. They can produce excellent results, but they are slow, and that cost lands on every user request.</p>
+<p><strong>Feed-forward</strong> reconstruction models such as VGGT (Visual Geometry Grounded Transformer) and Depth Anything 3 take a different route. A network trained on a large amount of data predicts 3D geometry from images in a single forward pass. Nothing has to be optimized per scene at inference time.</p>
+<section id="why-i-care" class="level2">
+<h2 class="anchored" data-anchor-id="why-i-care">Why I care</h2>
+<p>I’m researching and implementing this style of inference for Cotality’s capture products. The appeal is practical:</p>
+<ul>
+<li><strong>Interactive latency.</strong> A forward pass is much easier to fit into a user-facing flow than a long optimization.</li>
+<li><strong>Predictable cost.</strong> Compute per request is roughly fixed, so you can plan capacity and price.</li>
+<li><strong>One model, many places.</strong> The same capability can run in the cloud and on Apple and Android devices, which is the part that keeps me busy.</li>
+</ul>
+</section>
+<section id="the-hard-parts" class="level2">
+<h2 class="anchored" data-anchor-id="the-hard-parts">The hard parts</h2>
+<p>Getting a research model onto a phone is mostly an engineering problem:</p>
+<ul>
+<li><strong>Size and speed.</strong> Quantization and pruning matter, and each needs to be checked against accuracy rather than assumed.</li>
+<li><strong>Conversion.</strong> Different runtimes (Core ML on Apple, other stacks on Android) support different operators, so some parts need rewriting.</li>
+<li><strong>Evaluation.</strong> A model that looks fine on a demo scene can fail on the kinds of spaces your users actually scan, so it has to pass gates on realistic data.</li>
+</ul>
+</section>
+<section id="lidar-or-no-lidar" class="level2">
+<h2 class="anchored" data-anchor-id="lidar-or-no-lidar">LiDAR or no LiDAR</h2>
+<p>Some devices have LiDAR and some don’t. I build reconstruction pipelines that work either from sparse LiDAR or from depth inferred by a model, so the product behaves the same way across hardware. That also means training, tuning and evaluating the depth models used when LiDAR is not available.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>3D reconstruction</category>
+  <category>Computer vision</category>
+  <category>Edge</category>
+  <guid>http://blog.logansparker.com/blog/posts/feed-forward-3d/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Cutting bulk image inference time and cost by 98%</title>
+  <link>http://blog.logansparker.com/blog/posts/bulk-inference-cost/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>At Cotality I reduced the time and monetary cost of our bulk image inference pipeline by <strong>98%</strong>. The change came from parallelizing both the data handling and the computation. This post covers how I approach the problem in general. It deliberately leaves out internal specifics.</p>
+<section id="start-from-where-the-time-goes" class="level2">
+<h2 class="anchored" data-anchor-id="start-from-where-the-time-goes">Start from where the time goes</h2>
+<p>Batch inference pipelines usually waste time in one of a few places:</p>
+<ol type="1">
+<li><strong>Waiting on data.</strong> Downloading and decoding images one at a time while the accelerator sits idle.</li>
+<li><strong>Underused hardware.</strong> Small or uneven batches that leave the GPU or CPU cores mostly empty.</li>
+<li><strong>Serial stages.</strong> Steps that could overlap, such as preprocessing the next batch while the current one runs, but run one after another.</li>
+</ol>
+<p>Measuring first tells you which of these you have. Without that you are guessing.</p>
+</section>
+<section id="parallelize-data-and-computation-together" class="level2">
+<h2 class="anchored" data-anchor-id="parallelize-data-and-computation-together">Parallelize data and computation together</h2>
+<p>Making the model run faster only helps if the data arrives fast enough, and fast data loading only helps if the compute can use it. Both sides need to be parallel and kept in balance, so neither one starves the other.</p>
+</section>
+<section id="why-time-and-cost-move-together" class="level2">
+<h2 class="anchored" data-anchor-id="why-time-and-cost-move-together">Why time and cost move together</h2>
+<p>Compute is billed by time. A pipeline that finishes in a fraction of the time on well-utilized hardware usually costs a fraction as much. That is why the best optimization often feels like a product decision: faster results and a smaller bill at once.</p>
+</section>
+<section id="keep-the-answers-the-same" class="level2">
+<h2 class="anchored" data-anchor-id="keep-the-answers-the-same">Keep the answers the same</h2>
+<p>A speedup you can’t verify is a risk. Any optimization should come with a check that outputs have not changed, or have changed only within a tolerance you chose in advance. This is the same evaluation-gate habit I use for model releases.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>ML engineering</category>
+  <category>Performance</category>
+  <category>Cost optimization</category>
+  <guid>http://blog.logansparker.com/blog/posts/bulk-inference-cost/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Why HotSeat uses Stripe Connect Standard accounts with direct charges</title>
+  <link>http://blog.logansparker.com/blog/posts/stripe-connect-standard/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p><a href="https://hotseatvip.com">HotSeat</a> moves table reservations, seat claims and cover charges at bars and restaurants from the door to the phone. The first big architecture decision was payments, because it decides who carries the risk.</p>
+<section id="the-choice" class="level2">
+<h2 class="anchored" data-anchor-id="the-choice">The choice</h2>
+<p>Stripe Connect offers several ways to structure a marketplace. I chose <strong>Standard connected accounts with direct charges</strong>. With direct charges, the payment is made on the venue’s own Stripe account, so <strong>each venue is the merchant of record</strong>.</p>
+</section>
+<section id="what-that-buys-a-young-platform" class="level2">
+<h2 class="anchored" data-anchor-id="what-that-buys-a-young-platform">What that buys a young platform</h2>
+<ul>
+<li><strong>Disputes stay with the venue.</strong> Chargebacks are a normal part of nightlife and dining payments. With direct charges, dispute handling and the related losses sit with the merchant, not with the platform.</li>
+<li><strong>Negative balances stay off the platform.</strong> If a venue’s account goes negative, that is their account’s problem rather than HotSeat’s.</li>
+<li><strong>Less regulatory surface early on.</strong> Because venues are the sellers, it helps delay sales-tax nexus in each state we operate in. I’m not a tax advisor, and that is a topic to confirm with one.</li>
+</ul>
+</section>
+<section id="the-trade-offs" class="level2">
+<h2 class="anchored" data-anchor-id="the-trade-offs">The trade-offs</h2>
+<p>Standard accounts mean the venue has their own Stripe account and dashboard, so onboarding is a bit more work than a fully platform-controlled model. Less control over the checkout experience can also be a drawback. For a startup onboarding venues one at a time, I judged that a good price for keeping the risk away from the platform.</p>
+</section>
+<section id="the-rest-of-the-stack" class="level2">
+<h2 class="anchored" data-anchor-id="the-rest-of-the-stack">The rest of the stack</h2>
+<p>The app is a single React Native and Expo codebase serving iOS and Android on Firebase, with separate development and production projects so changes ship without touching live customer data.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>HotSeat</category>
+  <category>Payments</category>
+  <category>Startups</category>
+  <guid>http://blog.logansparker.com/blog/posts/stripe-connect-standard/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>From listing photos to an explorable property: novel view synthesis</title>
+  <link>http://blog.logansparker.com/blog/posts/novel-view-synthesis-walkthroughs/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>A property is usually described by a handful of photos. At Cotality I built a novel view synthesis system that takes <strong>imagery from both the interior and the exterior</strong> of a property and combines it into one scene you can move through.</p>
+<section id="two-outputs" class="level2">
+<h2 class="anchored" data-anchor-id="two-outputs">Two outputs</h2>
+<ul>
+<li><strong>A clean walkthrough video.</strong> A smooth, generated camera path through the property, without the shaky motion of a handheld capture.</li>
+<li><strong>A game-style environment.</strong> A controllable character that lets you explore the property yourself, going where you want rather than following a fixed path.</li>
+</ul>
+</section>
+<section id="why-novel-view-synthesis" class="level2">
+<h2 class="anchored" data-anchor-id="why-novel-view-synthesis">Why novel view synthesis</h2>
+<p>Novel view synthesis means generating views of a scene from camera positions that were never photographed. Once you can do that reliably, a set of still images stops being the limit on what a viewer can see.</p>
+</section>
+<section id="why-its-hard" class="level2">
+<h2 class="anchored" data-anchor-id="why-its-hard">Why it’s hard</h2>
+<ul>
+<li><strong>Joining inside and outside.</strong> Interior and exterior images often share very little visual overlap, so connecting them into one consistent space is not trivial.</li>
+<li><strong>Consistency.</strong> Moving through the scene has to feel stable, with no flickering walls or drifting geometry.</li>
+<li><strong>Cleanliness.</strong> Raw reconstructions have holes and artifacts, and a walkthrough video exposes every one of them.</li>
+</ul>
+<p>This work builds on the rest of my 3D reconstruction work, including pipelines from aerial imagery and LiDAR, feed-forward models, and a prototype that turns 2D imagery of the United States into 3D Gaussian splatting scenes labeled with building footprints, roof types, roof pitch and defensible space.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>3D reconstruction</category>
+  <category>Novel view synthesis</category>
+  <category>Computer vision</category>
+  <guid>http://blog.logansparker.com/blog/posts/novel-view-synthesis-walkthroughs/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>AI Harness: mixing deterministic analysis with an LLM for cloud cost savings</title>
+  <link>http://blog.logansparker.com/blog/posts/hybrid-deterministic-llm/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>At Cotality I built <strong>AI Harness</strong>, a tool for Google Cloud cost optimization. You point it at a specific GCP project and it returns a list of recommendations, each rated by <strong>how hard it is to integrate</strong> and <strong>how much it is expected to save</strong>. It has saved hundreds of thousands of dollars per year.</p>
+<p>This post is about the design choice at its center: it is neither a pile of rules nor a chatbot. It is a hybrid.</p>
+<section id="why-not-only-rules" class="level2">
+<h2 class="anchored" data-anchor-id="why-not-only-rules">Why not only rules</h2>
+<p>Deterministic checks are cheap, fast, repeatable and easy to trust. “This resource is idle” or “this workload fits a cheaper option” are questions you can answer with data and code, and you can say exactly why the tool said it. But rules only cover what someone thought to write down, and real projects are messy.</p>
+</section>
+<section id="why-not-only-an-llm" class="level2">
+<h2 class="anchored" data-anchor-id="why-not-only-an-llm">Why not only an LLM</h2>
+<p>An LLM can read a project’s context and suggest things no rule anticipated. It can also be confidently wrong, and it can give a different answer on a second run. Asking it to produce the numbers is the worst use of it. A savings estimate has to be something you can check.</p>
+</section>
+<section id="the-split" class="level2">
+<h2 class="anchored" data-anchor-id="the-split">The split</h2>
+<p>The way I think about the division:</p>
+<ul>
+<li><strong>Deterministic code establishes the facts.</strong> What exists in the project, what it costs, and what the measurable savings are.</li>
+<li><strong>The LLM does the judgment.</strong> Interpreting context, proposing options the rules did not cover, and explaining the change in terms an engineer can act on.</li>
+<li><strong>Deterministic code checks the LLM.</strong> Anything the model proposes has to be tied back to data before it appears in the list.</li>
+</ul>
+</section>
+<section id="ranking-by-difficulty-and-savings" class="level2">
+<h2 class="anchored" data-anchor-id="ranking-by-difficulty-and-savings">Ranking by difficulty and savings</h2>
+<p>A list of recommendations sorted only by dollars is not very useful. A $50k idea that needs a quarter of re-architecture is a different thing from a $20k change someone can make this afternoon. Rating each recommendation on both integration difficulty and expected savings lets a team start with the cheap wins and plan the big ones deliberately.</p>
+<p>The same lesson applies beyond cost tooling: put the model where judgment is needed, and keep it away from anything you need to be able to prove.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>LLM</category>
+  <category>GCP</category>
+  <category>Cost optimization</category>
+  <guid>http://blog.logansparker.com/blog/posts/hybrid-deterministic-llm/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Evaluation gates for models and for AI-written code</title>
+  <link>http://blog.logansparker.com/blog/posts/evaluation-gates/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>I use AI coding agents (Claude Code and OpenCode) every day. I also work on models that feed banks, mortgage lenders, insurers and appraisal systems, where a wrong answer has a real cost. Those two facts lead to one rule: <strong>nothing reaches users because someone thought it looked right.</strong></p>
+<section id="the-setup" class="level2">
+<h2 class="anchored" data-anchor-id="the-setup">The setup</h2>
+<p>Every model I ship is tied to three things that are versioned together:</p>
+<ol type="1">
+<li><strong>A dataset version.</strong> The exact images and labels the evaluation ran on.</li>
+<li><strong>A configuration version.</strong> Thresholds, preprocessing, and model weights.</li>
+<li><strong>An evaluation version.</strong> The metrics code itself.</li>
+</ol>
+<p>A release candidate runs the evaluation on that triple and has to clear a <strong>gate</strong>: a set of pass/fail conditions agreed before the run. If it fails, it doesn’t ship. Nobody gets to eyeball a chart and decide it’s probably fine.</p>
+</section>
+<section id="why-version-all-three" class="level2">
+<h2 class="anchored" data-anchor-id="why-version-all-three">Why version all three</h2>
+<p>If only the model is versioned, a metric change can come from the data, the config, or the evaluation code, and you cannot tell which. With all three versioned, any result can be reproduced later. That matters more than it sounds. Experiments are cheap to start, especially with agents, and the expensive part is remembering what you learned. Saved data, saved configuration and recorded results mean nothing is lost when you move on to the next task.</p>
+</section>
+<section id="holding-agent-output-to-the-same-standard" class="level2">
+<h2 class="anchored" data-anchor-id="holding-agent-output-to-the-same-standard">Holding agent output to the same standard</h2>
+<p>Agents are very good at producing plausible code. Plausible is not the same as correct, so I treat agent-written code like any other contribution:</p>
+<ul>
+<li>It has to be <strong>reviewable</strong>: small diffs, with a reason for each change.</li>
+<li>It has to be <strong>testable</strong>: if there is no check that would fail when the code is wrong, I write one before trusting it.</li>
+<li>It goes through the <strong>same gates</strong> as hand-written code.</li>
+</ul>
+<p>I also use agents to build the evaluation harnesses themselves, which only works because the gates exist. The harness gives an agent a way to be wrong cheaply, and me a way to find out.</p>
+</section>
+<section id="what-a-gate-looks-like-in-practice" class="level2">
+<h2 class="anchored" data-anchor-id="what-a-gate-looks-like-in-practice">What a gate looks like in practice</h2>
+<p>Gates are boring on purpose: a minimum on the metrics that matter for the use case, a maximum on regressions against the currently deployed model, and a check that latency and cost stay within budget. The details change per model. The principle doesn’t: <strong>decide what “good enough” means before you see the result.</strong></p>
+
+
+</section>
+
+ ]]></description>
+  <category>ML</category>
+  <category>Evaluation</category>
+  <category>AI agents</category>
+  <guid>http://blog.logansparker.com/blog/posts/evaluation-gates/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Increasing Perceived Realism of Objects in a Mixed Reality Environment Using &#39;Diminished Virtual Reality&#39;</title>
   <link>http://blog.logansparker.com/</link>
-  <description>Undergraduate Honors Thesis
+  <description>My undergraduate honors thesis at the University of Mississippi.
 </description>
   <category>XR</category>
   <category>VR</category>
@@ -32,8 +282,9 @@
 </item>
 <item>
   <title>ARHome</title>
-  <link>http://blog.logansparker.com/blog/posts/arhome/index.html</link>
+  <link>http://blog.logansparker.com/blog/posts/arhome/</link>
   <description><![CDATA[ 
+
 
 
 
@@ -42,7 +293,7 @@
 
 
  ]]></description>
-  <guid>http://blog.logansparker.com/blog/posts/arhome/index.html</guid>
+  <guid>http://blog.logansparker.com/blog/posts/arhome/</guid>
   <pubDate>Wed, 01 Dec 2021 05:00:00 GMT</pubDate>
 </item>
 </channel>

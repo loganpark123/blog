@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>http://blog.logansparker.com/oss/opensource.html</loc>
-    <lastmod>2023-10-02T15:55:02.084Z</lastmod>
+    <loc>http://blog.logansparker.com/notes/local-llms.html</loc>
+    <lastmod>2026-12-07T21:35:51.004Z</lastmod>
   </url>
   <url>
-    <loc>http://blog.logansparker.com/notes/index.html</loc>
-    <lastmod>2023-10-02T15:55:01.398Z</lastmod>
+    <loc>http://blog.logansparker.com/blog/posts/evaluation-gates/index.html</loc>
+    <lastmod>2026-12-07T21:35:50.985Z</lastmod>
   </url>
   <url>
-    <loc>http://blog.logansparker.com/notes/cuda.html</loc>
-    <lastmod>2023-10-02T15:55:00.719Z</lastmod>
-  </url>
-  <url>
-    <loc>http://blog.logansparker.com/guest-blog.html</loc>
-    <lastmod>2023-10-02T15:55:00.152Z</lastmod>
+    <loc>http://blog.logansparker.com/blog/posts/novel-view-synthesis-walkthroughs/index.html</loc>
+    <lastmod>2026-12-07T21:35:50.998Z</lastmod>
   </url>
   <url>
     <loc>http://blog.logansparker.com/blog/posts/arhome/index.html</loc>
-    <lastmod>2023-10-02T15:54:59.533Z</lastmod>
+    <lastmod>2026-12-07T21:35:05.441Z</lastmod>
   </url>
   <url>
-    <loc>http://blog.logansparker.com/talks.html</loc>
-    <lastmod>2023-10-02T15:54:58.805Z</lastmod>
+    <loc>http://blog.logansparker.com/blog/posts/feed-forward-3d/index.html</loc>
+    <lastmod>2026-12-07T21:35:50.990Z</lastmod>
+  </url>
+  <url>
+    <loc>http://blog.logansparker.com/projects.html</loc>
+    <lastmod>2026-12-07T21:35:56.628Z</lastmod>
   </url>
   <url>
     <loc>http://blog.logansparker.com/index.html</loc>
-    <lastmod>2023-10-02T15:54:59.278Z</lastmod>
+    <lastmod>2026-12-07T21:42:27.012Z</lastmod>
   </url>
   <url>
-    <loc>http://blog.logansparker.com/blog/secret.html</loc>
-    <lastmod>2023-10-02T15:54:59.854Z</lastmod>
+    <loc>http://blog.logansparker.com/blog/posts/bulk-inference-cost/index.html</loc>
+    <lastmod>2026-12-07T21:35:50.994Z</lastmod>
   </url>
   <url>
-    <loc>http://blog.logansparker.com/notes/concurrency.html</loc>
-    <lastmod>2023-10-02T15:55:00.405Z</lastmod>
+    <loc>http://blog.logansparker.com/blog/posts/stripe-connect-standard/index.html</loc>
+    <lastmod>2026-12-07T21:35:50.996Z</lastmod>
   </url>
   <url>
-    <loc>http://blog.logansparker.com/notes/llm/inference/big_inference.html</loc>
-    <lastmod>2023-10-02T15:55:01.113Z</lastmod>
+    <loc>http://blog.logansparker.com/blog/posts/hybrid-deterministic-llm/index.html</loc>
+    <lastmod>2026-12-07T21:35:50.987Z</lastmod>
   </url>
   <url>
-    <loc>http://blog.logansparker.com/notes/video_editing.html</loc>
-    <lastmod>2023-10-02T15:55:01.665Z</lastmod>
+    <loc>http://blog.logansparker.com/notes/index.html</loc>
+    <lastmod>2026-12-07T21:35:51.002Z</lastmod>
   </url>
 </urlset>

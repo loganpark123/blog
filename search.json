@@ -1,87 +1,106 @@
 [
   {
-    "objectID": "oss/opensource.html",
-    "href": "oss/opensource.html",
-    "title": " Open Source",
+    "objectID": "notes/local-llms.html",
+    "href": "notes/local-llms.html",
+    "title": "Running open-weight LLMs locally with llama.cpp",
     "section": "",
-    "text": "My open soruce work has been focused on developer tools and infrastructure. I’ve contributed to projects such as fastai, Metaflow, Kubeflow, Jupyter, and Great Expectations, as well as many others. I list some of these below:"
+    "text": "I run Gemma and other open-weight models locally with llama.cpp. It is a quick way to try a model without sending anything to an API.",
+    "crumbs": [
+      "Running open-weight LLMs locally with llama.cpp"
+    ]
   },
   {
-    "objectID": "oss/opensource.html#fastai",
-    "href": "oss/opensource.html#fastai",
-    "title": " Open Source",
-    "section": " fastai",
-    "text": "fastai\nI maintain and contribute to a variety of fastai projects. Below are the projects I’ve been very involved in:\n\n\n\n\n\n\nProject\n\n\nDescription\n\n\nRole\n\n\nOther References\n\n\n\n\n\n\nfastpages \n\n\nAn easy to use blogging platform for Jupyter Notebooks. \n\n\nCreator\n\n\nBlog, Talk\n\n\n\n\nnbdev \n\n\nWrite, test, document, and distribute software packages and technical articles all in one place, your notebook. \n\n\nCore Contributor\n\n\nBlog, Talk\n\n\n\n\nfastcore \n\n\nA Python language extension for exploratory and literate programming. \n\n\nCore Contributor\n\n\nBlog\n\n\n\n\nghapi \n\n\nA Python client for the GitHub API \n\n\nCore Contributor\n\n\n Blog\n\n\n\n\n\n\nNo matching items"
+    "objectID": "notes/local-llms.html#install",
+    "href": "notes/local-llms.html#install",
+    "title": "Running open-weight LLMs locally with llama.cpp",
+    "section": "Install",
+    "text": "Install\nOn macOS:\nbrew install llama.cpp",
+    "crumbs": [
+      "Running open-weight LLMs locally with llama.cpp"
+    ]
   },
   {
-    "objectID": "oss/opensource.html#metaflow",
-    "href": "oss/opensource.html#metaflow",
-    "title": " Open Source",
-    "section": " Metaflow",
-    "text": "Metaflow\nI created notebook cards: A tool that allows you to use notebooks to generate reports, visualizations and diagnostics in Metaflow production workflows. Blog"
+    "objectID": "notes/local-llms.html#run-a-model",
+    "href": "notes/local-llms.html#run-a-model",
+    "title": "Running open-weight LLMs locally with llama.cpp",
+    "section": "Run a model",
+    "text": "Run a model\nllama.cpp can download a GGUF model directly from Hugging Face. Replace the repository with the model you want:\nllama-cli -hf &lt;hugging-face-repo&gt;\nTo serve it over an OpenAI-compatible HTTP API:\nllama-server -hf &lt;hugging-face-repo&gt; --port 8080",
+    "crumbs": [
+      "Running open-weight LLMs locally with llama.cpp"
+    ]
   },
   {
-    "objectID": "oss/opensource.html#kubeflow",
-    "href": "oss/opensource.html#kubeflow",
-    "title": " Open Source",
-    "section": " Kubeflow",
-    "text": "Kubeflow\nI’ve worked on several projects related to Kubeflow, mainly around examples and documentation:\n\n\n\n\n\n\nProject\n\n\nDescription\n\n\nRole\n\n\nOther References\n\n\n\n\n\n\nGitHub Issue Summarization\n\n\nAn end-to-end example of using Kubeflow to summarize GitHub Issues. Became one of the most popular tutorials of Kubeflow. \n\n\nAuthor\n\n\nInterview with Jeremy Lewi\n\n\n\n\nkubeflow/codei-intelligence\n\n\nVarious tutorials and applied examples of Kubeflow. \n\n\nCore Contributor\n\n\nTalk\n\n\n\n\nThe Kubeflow Blog\n\n\nI used fastpages to create the official Kubeflow blog. \n\n\nCore Contributor\n\n\nSite\n\n\n\n\n\n\nNo matching items"
+    "objectID": "notes/local-llms.html#things-to-know",
+    "href": "notes/local-llms.html#things-to-know",
+    "title": "Running open-weight LLMs locally with llama.cpp",
+    "section": "Things to know",
+    "text": "Things to know\n\nPick a quantized GGUF (for example 4-bit) to fit in memory. Quantization trades a little quality for a lot of size.\nCheck the flags for your installed version with llama-cli --help, since they change between releases.",
+    "crumbs": [
+      "Running open-weight LLMs locally with llama.cpp"
+    ]
   },
   {
-    "objectID": "oss/opensource.html#jupyter",
-    "href": "oss/opensource.html#jupyter",
-    "title": " Open Source",
-    "section": " Jupyter",
-    "text": "Jupyter\nI created the Repo2Docker GitHub Action, which allows you to trigger repo2docker to build a Jupyter enabled Docker images from your GitHub repository. This Action allows you to pre-cache images for your own BinderHub cluster or for mybinder.org.\nThis project was accepted into the official JupyterHub GitHub org."
-  },
-  {
-    "objectID": "oss/opensource.html#great-expectations",
-    "href": "oss/opensource.html#great-expectations",
-    "title": " Open Source",
-    "section": " Great Expectations",
-    "text": "Great Expectations\nI developed the Great Expectations GitHub Action that allows you to use Great Expectations in CI/CD Workflows. Blog."
-  },
-  {
-    "objectID": "oss/opensource.html#other",
-    "href": "oss/opensource.html#other",
-    "title": " Open Source",
-    "section": " Other",
-    "text": "Other\nI worked as a staff machine learning engineer at GitHub from 2017 - 2022. I led or created the following open source projects that explored the intersection of machine learning, data and the developer workflow:\n\n\n\n\n\n\nProject\n\n\nDescription\n\n\nRole\n\n\nOther References\n\n\n\n\n\n\nCode Search Net \n\n\nDatasets, tools, and benchmarks for representation learning of code. This was a big part of the inspiration for GitHub’s eventual work on CoPilot. \n\n\nLead\n\n\n Blog, Paper\n\n\n\n\nMachine Learning Ops\n\n\nA collection of resources on how to facilitate Machine Learning Ops with GitHub. This project explored integrations with a wide variety of data science tools with GitHub Actions. \n\n\nCreator\n\n\nBlog\n\n\n\n\nIssue Label Bot\n\n\nA GitHub App powered by machine learning that auto-labels issues. \n\n\nCreator\n\n\nBlog, Talk\n\n\n\n\nCovid19-dashboard \n\n\nA demonstration of how to use GitHub Actions, Jupyter Notebooks and fastpages to create interactive dashboards that update daily.\n\n\n\nCreator\n\n\nNews Article\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "notes/cuda.html",
-    "href": "notes/cuda.html",
-    "title": "CUDA Version Management",
+    "objectID": "blog/posts/evaluation-gates/index.html",
+    "href": "blog/posts/evaluation-gates/index.html",
+    "title": "Evaluation gates for models and for AI-written code",
     "section": "",
-    "text": "There are many libraries that only support specific versions of CUDA. Downgrading/upgrading CUDA can sometimes be tricky (especially downgrading). It’s often desirable to manage CUDA versions per project (instead of globally), without having to reach for Docker."
+    "text": "I use AI coding agents (Claude Code and OpenCode) every day. I also work on models that feed banks, mortgage lenders, insurers and appraisal systems, where a wrong answer has a real cost. Those two facts lead to one rule: nothing reaches users because someone thought it looked right."
   },
   {
-    "objectID": "notes/cuda.html#problem",
-    "href": "notes/cuda.html#problem",
-    "title": "CUDA Version Management",
+    "objectID": "blog/posts/evaluation-gates/index.html#the-setup",
+    "href": "blog/posts/evaluation-gates/index.html#the-setup",
+    "title": "Evaluation gates for models and for AI-written code",
+    "section": "The setup",
+    "text": "The setup\nEvery model I ship is tied to three things that are versioned together:\n\nA dataset version. The exact images and labels the evaluation ran on.\nA configuration version. Thresholds, preprocessing, and model weights.\nAn evaluation version. The metrics code itself.\n\nA release candidate runs the evaluation on that triple and has to clear a gate: a set of pass/fail conditions agreed before the run. If it fails, it doesn’t ship. Nobody gets to eyeball a chart and decide it’s probably fine."
+  },
+  {
+    "objectID": "blog/posts/evaluation-gates/index.html#why-version-all-three",
+    "href": "blog/posts/evaluation-gates/index.html#why-version-all-three",
+    "title": "Evaluation gates for models and for AI-written code",
+    "section": "Why version all three",
+    "text": "Why version all three\nIf only the model is versioned, a metric change can come from the data, the config, or the evaluation code, and you cannot tell which. With all three versioned, any result can be reproduced later. That matters more than it sounds. Experiments are cheap to start, especially with agents, and the expensive part is remembering what you learned. Saved data, saved configuration and recorded results mean nothing is lost when you move on to the next task."
+  },
+  {
+    "objectID": "blog/posts/evaluation-gates/index.html#holding-agent-output-to-the-same-standard",
+    "href": "blog/posts/evaluation-gates/index.html#holding-agent-output-to-the-same-standard",
+    "title": "Evaluation gates for models and for AI-written code",
+    "section": "Holding agent output to the same standard",
+    "text": "Holding agent output to the same standard\nAgents are very good at producing plausible code. Plausible is not the same as correct, so I treat agent-written code like any other contribution:\n\nIt has to be reviewable: small diffs, with a reason for each change.\nIt has to be testable: if there is no check that would fail when the code is wrong, I write one before trusting it.\nIt goes through the same gates as hand-written code.\n\nI also use agents to build the evaluation harnesses themselves, which only works because the gates exist. The harness gives an agent a way to be wrong cheaply, and me a way to find out."
+  },
+  {
+    "objectID": "blog/posts/evaluation-gates/index.html#what-a-gate-looks-like-in-practice",
+    "href": "blog/posts/evaluation-gates/index.html#what-a-gate-looks-like-in-practice",
+    "title": "Evaluation gates for models and for AI-written code",
+    "section": "What a gate looks like in practice",
+    "text": "What a gate looks like in practice\nGates are boring on purpose: a minimum on the metrics that matter for the use case, a maximum on regressions against the currently deployed model, and a check that latency and cost stay within budget. The details change per model. The principle doesn’t: decide what “good enough” means before you see the result."
+  },
+  {
+    "objectID": "blog/posts/novel-view-synthesis-walkthroughs/index.html",
+    "href": "blog/posts/novel-view-synthesis-walkthroughs/index.html",
+    "title": "From listing photos to an explorable property: novel view synthesis",
     "section": "",
-    "text": "There are many libraries that only support specific versions of CUDA. Downgrading/upgrading CUDA can sometimes be tricky (especially downgrading). It’s often desirable to manage CUDA versions per project (instead of globally), without having to reach for Docker."
+    "text": "A property is usually described by a handful of photos. At Cotality I built a novel view synthesis system that takes imagery from both the interior and the exterior of a property and combines it into one scene you can move through."
   },
   {
-    "objectID": "notes/cuda.html#solution",
-    "href": "notes/cuda.html#solution",
-    "title": "CUDA Version Management",
-    "section": "Solution",
-    "text": "Solution\nYou can use conda to manage your CUDA versions! This allows you to isolate specific CUDA versions to specific environments rather than managing CUDA versions globally.\n\n\n\n\n\n\nNote\n\n\n\nI’m using mamba which has faster solvers than conda. Refer to the docs for installation instructions.\n\n\nLet’s say I want to downgrade to CUDA 11.7 in its own conda environment. First, I will create a new environment named cuda11-7 with the following command:\nmamba create -n cuda11-7 python=3.8\nmamba activate cuda11-7\nBefore I downgrade, we can check our CUDA version with the following command:\n&gt; nvcc --version\n\nnvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2022 NVIDIA Corporation\nBuilt on Wed_Sep_21_10:33:58_PDT_2022\nCuda compilation tools, release 11.8, V11.8.89\nBuild cuda_11.8.r11.8/compiler.31833905_0\nAs you can see, I have CUDA version 11.8 but I want to downgrade to 11.7. We can downgrade CUDA by using cuda-toolkit:\nmamba install -c \"nvidia/label/cuda-11.7.1\" cuda-toolkit\nThis will take several minutes to complete. Next, recheck your CUDA version:\n&gt; nvcc --version\n\nnvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2022 NVIDIA Corporation\nBuilt on Wed_Jun__8_16:49:14_PDT_2022\nCuda compilation tools, release 11.7, V11.7.99\nBuild cuda_11.7.r11.7/compiler.31442593_0\nNext, you need to install the correct version of PyTorch for your CUDA version. It is crucial to install the right version of PyTorch that matches your CUDA version exactly. For example, if you want to install PyTorch with CUDA 11.7, you can use the following command:\nmamba install pytorch torchvision torchaudio pytorch-cuda=11.7 -c pytorch -c nvidia\nYou can find PyTorch installation instructions on this page.\nViola! You have downgraded your CUDA version successfully. Note that this version of CUDA is isolated to this specific environment.\nTo make sure that everything is working correctly, make sure you can import torch and check the CUDA version from within Python:\n&gt; python -c \"import torch; print(torch.version.cuda)\"\n11.7"
+    "objectID": "blog/posts/novel-view-synthesis-walkthroughs/index.html#two-outputs",
+    "href": "blog/posts/novel-view-synthesis-walkthroughs/index.html#two-outputs",
+    "title": "From listing photos to an explorable property: novel view synthesis",
+    "section": "Two outputs",
+    "text": "Two outputs\n\nA clean walkthrough video. A smooth, generated camera path through the property, without the shaky motion of a handheld capture.\nA game-style environment. A controllable character that lets you explore the property yourself, going where you want rather than following a fixed path."
   },
   {
-    "objectID": "notes/cuda.html#additional-resources",
-    "href": "notes/cuda.html#additional-resources",
-    "title": "CUDA Version Management",
-    "section": "Additional Resources",
-    "text": "Additional Resources\n\nWhy does nvcc --version sometimes report a different CUDA version than nvidia-smi? See this answer on Stack Overflow.\nTwitter discussion on this topic."
+    "objectID": "blog/posts/novel-view-synthesis-walkthroughs/index.html#why-novel-view-synthesis",
+    "href": "blog/posts/novel-view-synthesis-walkthroughs/index.html#why-novel-view-synthesis",
+    "title": "From listing photos to an explorable property: novel view synthesis",
+    "section": "Why novel view synthesis",
+    "text": "Why novel view synthesis\nNovel view synthesis means generating views of a scene from camera positions that were never photographed. Once you can do that reliably, a set of still images stops being the limit on what a viewer can see."
   },
   {
-    "objectID": "guest-blog.html",
-    "href": "guest-blog.html",
-    "title": "Guest Blogs",
-    "section": "",
-    "text": "nbdev + Quarto: A new secret weapon for productivity, the fastai blog, July 2022.\nNotebooks in production with Metaflow Introduces a new Metaflow feature that allows users to use notebooks in production ML workflows.\nPython Concurrency: The Tricky Bits: An exploration of threads, processes, and coroutines in Python, with interesting examples that illuminate the differences between each.\nghapi, a new third-party Python client for the GitHub API by Jeremy Howard & Hamel Husain, GitHub Repo.\nNbdev: A literate programming environment that democratizes software engineering best practices by Hamel Husain, Jeremy Howard, The GitHub Blog.\nfastcore: An Underrated Python Library by Hamel Husain, Jeremy Howard, GitHub Repo.\nData Science Meets Devops: MLOps with Jupyter, Git, & Kubernetes: An end-to-end example of deploying a machine learning product using Jupyter, Papermill, Tekton, GitOps and Kubeflow. by Jeremy Lewi, Hamel_Husain, The Kubeflow Blog.\nIntroducing fastpages, An easy to use blogging platform with extra features for Jupyter Notebooks. by Jeremy Howard & Hamel Husain, GitHub Repo\nGitHub Actions: Providing Data Scientists With New Superpowers by Jeremy Howard & Hamel Husain.\nCodeSearchNet Challenge: Evaluating the State of Semantic Code Search: by Miltiadis Allamanis, Marc Brockschmidt, Hamel Husain, Ho-Hsiang Wu, Tiferet Gazit GitHub Repo\nHow To Create Natural Language Semantic Search for Arbitrary Objects With Deep Learning. (Related: GitHub engineering blog article, Live demo)\nHow To Create Magical Data Products Using Sequence-to-Sequence Models\nHow to Automate Tasks on GitHub With Machine Learning for Fun and Profit\nHow Docker Can Make You A More Effective Data Scientist\nAutomated Machine Learning, A Paradigm Shift That Accelerates Data Scientst Productivity At Airbnb"
+    "objectID": "blog/posts/novel-view-synthesis-walkthroughs/index.html#why-its-hard",
+    "href": "blog/posts/novel-view-synthesis-walkthroughs/index.html#why-its-hard",
+    "title": "From listing photos to an explorable property: novel view synthesis",
+    "section": "Why it’s hard",
+    "text": "Why it’s hard\n\nJoining inside and outside. Interior and exterior images often share very little visual overlap, so connecting them into one consistent space is not trivial.\nConsistency. Moving through the scene has to feel stable, with no flickering walls or drifting geometry.\nCleanliness. Raw reconstructions have holes and artifacts, and a walkthrough video exposes every one of them.\n\nThis work builds on the rest of my 3D reconstruction work, including pipelines from aerial imagery and LiDAR, feed-forward models, and a prototype that turns 2D imagery of the United States into 3D Gaussian splatting scenes labeled with building footprints, roof types, roof pitch and defensible space."
   },
   {
     "objectID": "blog/posts/arhome/index.html",
@@ -91,108 +110,192 @@
     "text": "Unable to display PDF file. Download instead."
   },
   {
-    "objectID": "talks.html",
-    "href": "talks.html",
-    "title": "🎤 Talks",
+    "objectID": "blog/posts/feed-forward-3d/index.html",
+    "href": "blog/posts/feed-forward-3d/index.html",
+    "title": "Feed-forward 3D reconstruction: why a single network pass changes the game",
     "section": "",
-    "text": "These are a list of talks I’ve given:\n\nInnovating on Software Development, Data Council, March 2023.\nAutoML, Literate Programming, and Data Tooling Cargo Cults, Vanishing Gradients Podcast with Hugo Bowne Anderson, July 2022."
+    "text": "Classic 3D reconstruction pipelines, such as structure from motion followed by multi-view stereo or per-scene optimization, solve a fresh optimization problem for every scene. They can produce excellent results, but they are slow, and that cost lands on every user request.\nFeed-forward reconstruction models such as VGGT (Visual Geometry Grounded Transformer) and Depth Anything 3 take a different route. A network trained on a large amount of data predicts 3D geometry from images in a single forward pass. Nothing has to be optimized per scene at inference time."
+  },
+  {
+    "objectID": "blog/posts/feed-forward-3d/index.html#why-i-care",
+    "href": "blog/posts/feed-forward-3d/index.html#why-i-care",
+    "title": "Feed-forward 3D reconstruction: why a single network pass changes the game",
+    "section": "Why I care",
+    "text": "Why I care\nI’m researching and implementing this style of inference for Cotality’s capture products. The appeal is practical:\n\nInteractive latency. A forward pass is much easier to fit into a user-facing flow than a long optimization.\nPredictable cost. Compute per request is roughly fixed, so you can plan capacity and price.\nOne model, many places. The same capability can run in the cloud and on Apple and Android devices, which is the part that keeps me busy."
+  },
+  {
+    "objectID": "blog/posts/feed-forward-3d/index.html#the-hard-parts",
+    "href": "blog/posts/feed-forward-3d/index.html#the-hard-parts",
+    "title": "Feed-forward 3D reconstruction: why a single network pass changes the game",
+    "section": "The hard parts",
+    "text": "The hard parts\nGetting a research model onto a phone is mostly an engineering problem:\n\nSize and speed. Quantization and pruning matter, and each needs to be checked against accuracy rather than assumed.\nConversion. Different runtimes (Core ML on Apple, other stacks on Android) support different operators, so some parts need rewriting.\nEvaluation. A model that looks fine on a demo scene can fail on the kinds of spaces your users actually scan, so it has to pass gates on realistic data."
+  },
+  {
+    "objectID": "blog/posts/feed-forward-3d/index.html#lidar-or-no-lidar",
+    "href": "blog/posts/feed-forward-3d/index.html#lidar-or-no-lidar",
+    "title": "Feed-forward 3D reconstruction: why a single network pass changes the game",
+    "section": "LiDAR or no LiDAR",
+    "text": "LiDAR or no LiDAR\nSome devices have LiDAR and some don’t. I build reconstruction pipelines that work either from sparse LiDAR or from depth inferred by a model, so the product behaves the same way across hardware. That also means training, tuning and evaluating the depth models used when LiDAR is not available."
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "AR scene-reconstruction app. Product lead and lead developer of an iOS augmented reality app that reconstructs geometry, extracts features, and overlays information that guides the user to capture more. It went from hackathon idea to production use by hundreds of thousands of users across MLS, insurance and inspection.\nComputer vision in production. Eight computer vision models and CLIP-style vision-language models on Google Cloud Vertex AI, packaged in Docker and serving hundreds of thousands of requests per month. See Cotality Image Analytics.\nAI Harness. A hybrid deterministic plus LLM-powered Google Cloud cost optimization tool. Target a GCP project and get recommendations ranked by integration difficulty and expected savings. It has saved hundreds of thousands of dollars per year. Read more.\nNovel view synthesis. Combines interior and exterior imagery into a clean walkthrough video or a controllable game-style environment. Read more.\nCountry-scale Gaussian splatting. As sole engineer, a pipeline that converts 2D imagery of the United States into 3D Gaussian splatting scenes labeled with building footprints, roof types, roof pitch and defensible space. A working prototype in active development.\nFeed-forward 3D reconstruction. VGGT and Depth Anything 3 style inference in the cloud and on Apple and Android devices. Read more.\nFloor plans from video. Software that automatically generates floor plans from walkthrough videos.\nDamage detection and cost analysis. A home inspection platform built end to end."
+  },
+  {
+    "objectID": "projects.html#at-cotality",
+    "href": "projects.html#at-cotality",
+    "title": "Projects",
+    "section": "",
+    "text": "AR scene-reconstruction app. Product lead and lead developer of an iOS augmented reality app that reconstructs geometry, extracts features, and overlays information that guides the user to capture more. It went from hackathon idea to production use by hundreds of thousands of users across MLS, insurance and inspection.\nComputer vision in production. Eight computer vision models and CLIP-style vision-language models on Google Cloud Vertex AI, packaged in Docker and serving hundreds of thousands of requests per month. See Cotality Image Analytics.\nAI Harness. A hybrid deterministic plus LLM-powered Google Cloud cost optimization tool. Target a GCP project and get recommendations ranked by integration difficulty and expected savings. It has saved hundreds of thousands of dollars per year. Read more.\nNovel view synthesis. Combines interior and exterior imagery into a clean walkthrough video or a controllable game-style environment. Read more.\nCountry-scale Gaussian splatting. As sole engineer, a pipeline that converts 2D imagery of the United States into 3D Gaussian splatting scenes labeled with building footprints, roof types, roof pitch and defensible space. A working prototype in active development.\nFeed-forward 3D reconstruction. VGGT and Depth Anything 3 style inference in the cloud and on Apple and Android devices. Read more.\nFloor plans from video. Software that automatically generates floor plans from walkthrough videos.\nDamage detection and cost analysis. A home inspection platform built end to end."
+  },
+  {
+    "objectID": "projects.html#hotseat",
+    "href": "projects.html#hotseat",
+    "title": "Projects",
+    "section": "HotSeat",
+    "text": "HotSeat\nHotSeat is a React Native and Expo app on Firebase for reservations, seat claims and cover charges at bars and restaurants, with Stripe Connect payments and LiDAR-based venue layouts. Read more."
+  },
+  {
+    "objectID": "projects.html#earlier",
+    "href": "projects.html#earlier",
+    "title": "Projects",
+    "section": "Earlier",
+    "text": "Earlier\nARHome. My capstone: a mixed reality interior design application. Read the writeup.\nHonors thesis. Increasing Perceived Realism of Mixed Reality Environments Using Diminished Virtual Reality. Read it.\nLocal LLMs. I run Gemma and other open-weight models locally with llama.cpp. See my notes."
+  },
+  {
+    "objectID": "projects.html#patents",
+    "href": "projects.html#patents",
+    "title": "Projects",
+    "section": "Patents",
+    "text": "Patents\nInventor on one issued US patent (US 12,675,672 B1, Positionless Encoding for Classification and Analysis) and 12 pending, all assigned to Cotality."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Logans's Blog",
+    "title": "Logan Parker",
     "section": "",
-    "text": "Hello, I’m Logan Parker. I’m a machine learning engineer who loves building machine learning infrastructure and tools 👷🏼‍♂️. I currently work at CoreLogic primarily focusing on Computer Vision (CV) and 3D reconstruction. Furthermore, I have experience (2+ years) as a software engineer across various industries.\nI’m currently exploring entrepreneurship at the intersection of dev tools, ML platforms and large language models. I am working on some projects right now including a proper solution to pesky bill splitting."
+    "text": "Hello, I’m Logan Parker. I’m a Senior Machine Learning Engineer at Cotality (formerly CoreLogic) working on computer vision, 3D reconstruction and augmented reality 👷🏼‍♂️. I took an AR scene-reconstruction app from hackathon idea to production use by hundreds of thousands of users, run computer vision models in production on Google Cloud, and enjoy making things faster, cheaper and more reliable.\nI’m also the founder and CTO of HotSeat, an app that moves table reservations, seat claims and cover charges at bars and restaurants from the door to the phone.\nBefore that I was a software engineer at CoreLogic and an undergraduate researcher in a VR/AR lab at the University of Mississippi, which is where the two older posts below come from. See my full résumé and projects or connect on LinkedIn."
   },
   {
     "objectID": "index.html#get-in-touch",
     "href": "index.html#get-in-touch",
-    "title": "Logans's Blog",
+    "title": "Logan Parker",
     "section": "💼 Get In Touch",
-    "text": "💼 Get In Touch\nDo you need help operationalizing ML or large language models or maybe want to chat about VR research?\nEmail me at logansparker@gmail.com if you’d like to chat!"
+    "text": "💼 Get In Touch\nWant to talk about computer vision, 3D reconstruction, evaluating ML systems, or building a product from scratch?\nEmail me at loganscottparker@gmail.com."
   },
   {
     "objectID": "index.html#blog-posts",
     "href": "index.html#blog-posts",
-    "title": "Logans's Blog",
+    "title": "Logan Parker",
     "section": "📮 Blog Posts",
-    "text": "📮 Blog Posts\nSubscribe here\n\n\n   \n     \n     \n       Order By\n       Default\n         \n          Date - Oldest\n        \n         \n          Date - Newest\n        \n         \n          Title\n        \n     \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\nTitle\n\n\nDescription\n\n\n\n\n\n\n\n\n5/7/22\n\n\nIncreasing Perceived Realism of Objects in a Mixed Reality Environment Using ‘Diminished Virtual Reality’\n\n\nUndergraduate Honors Thesis \n\n\nundefined\n\n\n\n\n12/1/21\n\n\nARHome\n\n\nA Captsone Project\n\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "📮 Blog Posts\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\n\nTitle\n\n\n\nDescription\n\n\n\n \n\n\n\n\n\n\n\n\n12/7/26\n\n\nFeed-forward 3D reconstruction: why a single network pass changes the game\n\n\nNotes on VGGT and Depth Anything 3 style models, and running them in the cloud and on phones.\n\n\n\n\n\n\n\n\n\n12/7/26\n\n\nCutting bulk image inference time and cost by 98%\n\n\nWhat I look at first when a batch inference pipeline is too slow and too expensive.\n\n\n\n\n\n\n\n\n\n12/7/26\n\n\nWhy HotSeat uses Stripe Connect Standard accounts with direct charges\n\n\nChoosing who is the merchant of record in a marketplace, and what that does to your risk.\n\n\n\n\n\n\n\n\n\n12/7/26\n\n\nFrom listing photos to an explorable property: novel view synthesis\n\n\nTurning interior and exterior imagery into a walkthrough video or a controllable game-style environment.\n\n\n\n\n\n\n\n\n\n12/7/26\n\n\nAI Harness: mixing deterministic analysis with an LLM for cloud cost savings\n\n\nWhy a Google Cloud cost optimization tool should not be all rules or all LLM.\n\n\n\n\n\n\n\n\n\n12/7/26\n\n\nEvaluation gates for models and for AI-written code\n\n\nWhy every model I ship has to pass a gate, and why I hold agent-written code to the same bar.\n\n\n\n\n\n\n\n\n\n5/7/22\n\n\nIncreasing Perceived Realism of Objects in a Mixed Reality Environment Using ‘Diminished Virtual Reality’\n\n\nMy undergraduate honors thesis at the University of Mississippi. \n\n\n \n\n\n\n\n\n\n12/1/21\n\n\nARHome\n\n\nCapstone project: a mixed reality interior design application\n\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "blog/secret.html",
-    "href": "blog/secret.html",
-    "title": "Hamel’s Blog",
+    "objectID": "blog/posts/bulk-inference-cost/index.html",
+    "href": "blog/posts/bulk-inference-cost/index.html",
+    "title": "Cutting bulk image inference time and cost by 98%",
     "section": "",
-    "text": "This page is supposed to be secret!\n\n\n\nA listing of all my blog posts can be found here\n\n\n\n\n\n\n\n\n\n\n  \n\n\n\n\nARHome\n\n\n\n\n\nA Captsone Project\n\n\n\n\n\n\nDec 1, 2021\n\n\n\n\n\n\nNo matching items"
+    "text": "At Cotality I reduced the time and monetary cost of our bulk image inference pipeline by 98%. The change came from parallelizing both the data handling and the computation. This post covers how I approach the problem in general. It deliberately leaves out internal specifics."
   },
   {
-    "objectID": "notes/concurrency.html",
-    "href": "notes/concurrency.html",
-    "title": "Python Concurrency",
+    "objectID": "blog/posts/bulk-inference-cost/index.html#start-from-where-the-time-goes",
+    "href": "blog/posts/bulk-inference-cost/index.html#start-from-where-the-time-goes",
+    "title": "Cutting bulk image inference time and cost by 98%",
+    "section": "Start from where the time goes",
+    "text": "Start from where the time goes\nBatch inference pipelines usually waste time in one of a few places:\n\nWaiting on data. Downloading and decoding images one at a time while the accelerator sits idle.\nUnderused hardware. Small or uneven batches that leave the GPU or CPU cores mostly empty.\nSerial stages. Steps that could overlap, such as preprocessing the next batch while the current one runs, but run one after another.\n\nMeasuring first tells you which of these you have. Without that you are guessing."
+  },
+  {
+    "objectID": "blog/posts/bulk-inference-cost/index.html#parallelize-data-and-computation-together",
+    "href": "blog/posts/bulk-inference-cost/index.html#parallelize-data-and-computation-together",
+    "title": "Cutting bulk image inference time and cost by 98%",
+    "section": "Parallelize data and computation together",
+    "text": "Parallelize data and computation together\nMaking the model run faster only helps if the data arrives fast enough, and fast data loading only helps if the compute can use it. Both sides need to be parallel and kept in balance, so neither one starves the other."
+  },
+  {
+    "objectID": "blog/posts/bulk-inference-cost/index.html#why-time-and-cost-move-together",
+    "href": "blog/posts/bulk-inference-cost/index.html#why-time-and-cost-move-together",
+    "title": "Cutting bulk image inference time and cost by 98%",
+    "section": "Why time and cost move together",
+    "text": "Why time and cost move together\nCompute is billed by time. A pipeline that finishes in a fraction of the time on well-utilized hardware usually costs a fraction as much. That is why the best optimization often feels like a product decision: faster results and a smaller bill at once."
+  },
+  {
+    "objectID": "blog/posts/bulk-inference-cost/index.html#keep-the-answers-the-same",
+    "href": "blog/posts/bulk-inference-cost/index.html#keep-the-answers-the-same",
+    "title": "Cutting bulk image inference time and cost by 98%",
+    "section": "Keep the answers the same",
+    "text": "Keep the answers the same\nA speedup you can’t verify is a risk. Any optimization should come with a check that outputs have not changed, or have changed only within a tolerance you chose in advance. This is the same evaluation-gate habit I use for model releases."
+  },
+  {
+    "objectID": "blog/posts/stripe-connect-standard/index.html",
+    "href": "blog/posts/stripe-connect-standard/index.html",
+    "title": "Why HotSeat uses Stripe Connect Standard accounts with direct charges",
     "section": "",
-    "text": "Understand the world of Python concurrency: threads, processes, coroutines and asynchronous programming with a realistic examples.\nSee this blog article."
+    "text": "HotSeat moves table reservations, seat claims and cover charges at bars and restaurants from the door to the phone. The first big architecture decision was payments, because it decides who carries the risk."
   },
   {
-    "objectID": "notes/llm/inference/big_inference.html",
-    "href": "notes/llm/inference/big_inference.html",
-    "title": "vLLM & large models",
+    "objectID": "blog/posts/stripe-connect-standard/index.html#the-choice",
+    "href": "blog/posts/stripe-connect-standard/index.html#the-choice",
+    "title": "Why HotSeat uses Stripe Connect Standard accounts with direct charges",
+    "section": "The choice",
+    "text": "The choice\nStripe Connect offers several ways to structure a marketplace. I chose Standard connected accounts with direct charges. With direct charges, the payment is made on the venue’s own Stripe account, so each venue is the merchant of record."
+  },
+  {
+    "objectID": "blog/posts/stripe-connect-standard/index.html#what-that-buys-a-young-platform",
+    "href": "blog/posts/stripe-connect-standard/index.html#what-that-buys-a-young-platform",
+    "title": "Why HotSeat uses Stripe Connect Standard accounts with direct charges",
+    "section": "What that buys a young platform",
+    "text": "What that buys a young platform\n\nDisputes stay with the venue. Chargebacks are a normal part of nightlife and dining payments. With direct charges, dispute handling and the related losses sit with the merchant, not with the platform.\nNegative balances stay off the platform. If a venue’s account goes negative, that is their account’s problem rather than HotSeat’s.\nLess regulatory surface early on. Because venues are the sellers, it helps delay sales-tax nexus in each state we operate in. I’m not a tax advisor, and that is a topic to confirm with one."
+  },
+  {
+    "objectID": "blog/posts/stripe-connect-standard/index.html#the-trade-offs",
+    "href": "blog/posts/stripe-connect-standard/index.html#the-trade-offs",
+    "title": "Why HotSeat uses Stripe Connect Standard accounts with direct charges",
+    "section": "The trade-offs",
+    "text": "The trade-offs\nStandard accounts mean the venue has their own Stripe account and dashboard, so onboarding is a bit more work than a fully platform-controlled model. Less control over the checkout experience can also be a drawback. For a startup onboarding venues one at a time, I judged that a good price for keeping the risk away from the platform."
+  },
+  {
+    "objectID": "blog/posts/stripe-connect-standard/index.html#the-rest-of-the-stack",
+    "href": "blog/posts/stripe-connect-standard/index.html#the-rest-of-the-stack",
+    "title": "Why HotSeat uses Stripe Connect Standard accounts with direct charges",
+    "section": "The rest of the stack",
+    "text": "The rest of the stack\nThe app is a single React Native and Expo codebase serving iOS and Android on Firebase, with separate development and production projects so changes ship without touching live customer data."
+  },
+  {
+    "objectID": "blog/posts/hybrid-deterministic-llm/index.html",
+    "href": "blog/posts/hybrid-deterministic-llm/index.html",
+    "title": "AI Harness: mixing deterministic analysis with an LLM for cloud cost savings",
     "section": "",
-    "text": "Correction\n\n\n\nA previous version of this note suggested that you could run Llama 70b on a single A100. This was incorrect. The Modal container was caching the download of the much smaller 7b model. I have updated the post to reflect this. h/t to Cade Daniel for finding the mistake."
+    "text": "At Cotality I built AI Harness, a tool for Google Cloud cost optimization. You point it at a specific GCP project and it returns a list of recommendations, each rated by how hard it is to integrate and how much it is expected to save. It has saved hundreds of thousands of dollars per year.\nThis post is about the design choice at its center: it is neither a pile of rules nor a chatbot. It is a hybrid."
   },
   {
-    "objectID": "notes/llm/inference/big_inference.html#introduction",
-    "href": "notes/llm/inference/big_inference.html#introduction",
-    "title": "vLLM & large models",
-    "section": "Introduction",
-    "text": "Introduction\nLarge models like Llama-2-70b may not fit in a single GPU. I previously profiled the smaller 7b model against various inference tools. When a model is too big to fit on a single GPU, we can use various techniques to split the model across multiple GPUs.\n\nCompute & Reproducibility\nI used Modal Labs for serverless compute. Modal is very economical and built for machine learning use cases. Unlike other clouds, there are plenty of A100s available. They even give you $30 of free credits, which is more than enough to run the experiments in this note. Thanks to Modal, the scripts I reference in this note are reproducible.\nIn this note, I’m using modal client version: 0.50.2889"
+    "objectID": "blog/posts/hybrid-deterministic-llm/index.html#why-not-only-rules",
+    "href": "blog/posts/hybrid-deterministic-llm/index.html#why-not-only-rules",
+    "title": "AI Harness: mixing deterministic analysis with an LLM for cloud cost savings",
+    "section": "Why not only rules",
+    "text": "Why not only rules\nDeterministic checks are cheap, fast, repeatable and easy to trust. “This resource is idle” or “this workload fits a cheaper option” are questions you can answer with data and code, and you can say exactly why the tool said it. But rules only cover what someone thought to write down, and real projects are messy."
   },
   {
-    "objectID": "notes/llm/inference/big_inference.html#distributed-inference-w-vllm",
-    "href": "notes/llm/inference/big_inference.html#distributed-inference-w-vllm",
-    "title": "vLLM & large models",
-    "section": "Distributed Inference w/ vLLM",
-    "text": "Distributed Inference w/ vLLM\nvLLM supports tensor parallelism, which you can enable by passing the tensor_parallel_size argument to the LLM constructor.\nI modified this example Modal code for Llama v2 13b to run Llama v2 70b on 4 GPUs with tensor parallelism. Below is a simplified diff with the most important changes:\ndef download_model_to_folder():\n    from huggingface_hub import snapshot_download\n\n    snapshot_download(\n-        \"meta-llama/Llama-2-13b-chat-hf\",\n+        \"meta-llama/Llama-2-70b-chat-hf\",\n        local_dir=\"/model\",\n        token=os.environ[\"HUGGINGFACE_TOKEN\"],\n    )\n\nimage = (\n    Image.from_dockerhub(\"nvcr.io/nvidia/pytorch:22.12-py3\")\n    .pip_install(\"torch==2.0.1\", index_url=\"https://download.pytorch.org/whl/cu118\")\n+    # Pin vLLM to 8/2/2023\n+    .pip_install(\"vllm @ git+https://github.com/vllm-project/vllm.git@79af7e96a0e2fc9f340d1939192122c3ae38ff17\")\n-    # Pin vLLM to 07/19/2023\n-    .pip_install(\"vllm @ git+https://github.com/vllm-project/vllm.git@bda41c70ddb124134935a90a0d51304d2ac035e8\")\n    # Use the barebones hf-transfer package for maximum download speeds. No progress bar, but expect 700MB/s.\n-    .pip_install(\"hf-transfer~=0.1\")\n+     #Force a rebuild to invalidate the cache (you can remove `force_build=True` after the first time)\n+    .pip_install(\"hf-transfer~=0.1\", force_build=True)\n    .run_function(\n        download_model_to_folder,\n        secret=Secret.from_name(\"huggingface\"),\n        timeout=60 * 20)\n)\n...\n\n-@stub.cls(gpu=\"A100\", secret=Secret.from_name(\"huggingface\"))\n+# You need a minimum of 4 A100s that are the 40GB version\n+@stub.cls(gpu=gpu.A100(count=4, memory=40), secret=Secret.from_name(\"huggingface\"))\nclass Model:\n    def __enter__(self):\n        from vllm import LLM\n\n        # Load the model. Tip: MPT models may require `trust_remote_code=true`.\n-       self.llm = LLM(MODEL_DIR)\n+       self.llm = LLM(MODEL_DIR, tensor_parallel_size=4)\n...  \nSee big-inference-vllm.py for the actual script I used.\n\n\n\n\n\n\nBe Careful To Mind The Cache When Downloading Files\n\n\n\nI found that when I ran the above code and changed the model name, I had to force a rebuild of the image to invalidate the cache. Otherwise, the old version of the model would be used. You can force a rebuild by adding force_build=True to the .pip_install call.\nWhen I initially wrote this note, I was fooled into believing I could load meta-llama/Llama-2-70b-chat-hf on a single A100. It was this tricky issue of the container that cached the download of the much smaller 7b model. 🤦\n\n\nAfter setting the appropriate secrets for HuggingFace and Weights & Biases, You can run this code on Modal with the following command:\nmodal run big-inference-vllm.py\nYou need at least 4 A100 GPUs to serve Llama v2 70b."
+    "objectID": "blog/posts/hybrid-deterministic-llm/index.html#why-not-only-an-llm",
+    "href": "blog/posts/hybrid-deterministic-llm/index.html#why-not-only-an-llm",
+    "title": "AI Harness: mixing deterministic analysis with an LLM for cloud cost savings",
+    "section": "Why not only an LLM",
+    "text": "Why not only an LLM\nAn LLM can read a project’s context and suggest things no rule anticipated. It can also be confidently wrong, and it can give a different answer on a second run. Asking it to produce the numbers is the worst use of it. A savings estimate has to be something you can check."
   },
   {
-    "objectID": "notes/llm/inference/big_inference.html#what-happens-with-smaller-models",
-    "href": "notes/llm/inference/big_inference.html#what-happens-with-smaller-models",
-    "title": "vLLM & large models",
-    "section": "What Happens With Smaller Models?",
-    "text": "What Happens With Smaller Models?\nEven though distributed inference is interesting for big models that do not fit on a single GPU, interesting things happen when you serve smaller models this way. Below, I test throughput for Llama v2 7b on 1, 2, and 4 GPUs. The throughput is measured by passsing these 59 prompts to llm.generate. llm.generate is described in the vLLM documentation:\n\nCall llm.generate to generate the outputs. It adds the input prompts to vLLM engine’s waiting queue and executes the vLLM engine to generate the outputs with high throughput.\n\nHere are the results, averaged over 5 runs for each row:\nYou can see all the individual runs here. In my experiments, the 70b model needed a minimum of 4 A100s to run, so that’s why there is only one row for that model (Modal only has instances with 1, 2, or 4 GPUs).\n\n\n\n\n\n\nDo Not Compare To Latency Benchmark\n\n\n\nThe tok/sec number you see here is VERY different than the latency benchmark shown on this note. This particular benchmark maximizes throughput by running multiple requests in parallel. The previous latency benchmark measures the time it takes to process a single request.\n\n\n\nObservations\n\nA100s are much faster than A10s, but A10s are significantly cheaper.1\nOn A10s, scaling up to more GPUs increases throughput at first, but then seems to diminish. It appears like there is a Goldilocks zone in terms of the right number of GPUs to maximize throughput. I did not explore this in detail, as Modal only has instances with specific numbers of GPUs.2\nThe much larger Llama v2 70b model is only ~2x slower than its 7b counterpart."
+    "objectID": "blog/posts/hybrid-deterministic-llm/index.html#the-split",
+    "href": "blog/posts/hybrid-deterministic-llm/index.html#the-split",
+    "title": "AI Harness: mixing deterministic analysis with an LLM for cloud cost savings",
+    "section": "The split",
+    "text": "The split\nThe way I think about the division:\n\nDeterministic code establishes the facts. What exists in the project, what it costs, and what the measurable savings are.\nThe LLM does the judgment. Interpreting context, proposing options the rules did not cover, and explaining the change in terms an engineer can act on.\nDeterministic code checks the LLM. Anything the model proposes has to be tied back to data before it appears in the list."
   },
   {
-    "objectID": "notes/llm/inference/big_inference.html#aside-pipeline-parallelism",
-    "href": "notes/llm/inference/big_inference.html#aside-pipeline-parallelism",
-    "title": "vLLM & large models",
-    "section": "Aside: Pipeline Parallelism",
-    "text": "Aside: Pipeline Parallelism\nIn theory, Pipeline Parallelism (“PP”) is slower than Tensor Parallelism, but tools for PP are compatible with a wider range of models from the HuggingFace Hub. By default, HuggingFace accelerate will automatically split the model across multiple GPUs when you pass device_map=\"auto\". (Accelerate offers other kinds of parallelism as well, like integrations with DeepSpeed).\nThis blog post and these docs are an excellent place to start. I will explore this and other kinds of parallelism in future notes."
-  },
-  {
-    "objectID": "notes/llm/inference/big_inference.html#footnotes",
-    "href": "notes/llm/inference/big_inference.html#footnotes",
-    "title": "vLLM & large models",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nAs of 8/6/2023 2 A10s costs .000612 / sec on Modal, whereas 1 A100 40GB will cost 0.001036 / sec. See this pricing chart↩︎\nFor A10 and A100s you can only get up to 4 GPUs. Furthermore, I ran into an issue with vLLM and llama 70b, where it doesn’t like an odd number of GPUs.↩︎"
-  },
-  {
-    "objectID": "notes/video_editing.html",
-    "href": "notes/video_editing.html",
-    "title": "Video Editing",
-    "section": "",
-    "text": "Youtube Tutorial: https://www.youtube.com/watch?v=yh77878QDVE His playlist: https://www.youtube.com/playlist?list=PLL6tMzF36ox2c–SNKiifuP8kEFh80wPu\nCMD + B -&gt; “Blade” CMD + SHIFT + [ or ] to cut to location\n\n\n\nHere is a circular camera filter with OBS, which might be easier than DVR.\nYou can crop like this\n\n\n\nYou can add pause recording as a hotkey in OBS"
-  },
-  {
-    "objectID": "notes/video_editing.html#davinci-resolve",
-    "href": "notes/video_editing.html#davinci-resolve",
-    "title": "Video Editing",
-    "section": "",
-    "text": "Youtube Tutorial: https://www.youtube.com/watch?v=yh77878QDVE His playlist: https://www.youtube.com/playlist?list=PLL6tMzF36ox2c–SNKiifuP8kEFh80wPu\nCMD + B -&gt; “Blade” CMD + SHIFT + [ or ] to cut to location\n\n\n\nHere is a circular camera filter with OBS, which might be easier than DVR.\nYou can crop like this\n\n\n\nYou can add pause recording as a hotkey in OBS"
-  },
-  {
-    "objectID": "notes/video_editing.html#other-tools-to-look-into",
-    "href": "notes/video_editing.html#other-tools-to-look-into",
-    "title": "Video Editing",
-    "section": "Other tools to look into",
-    "text": "Other tools to look into\n\nDescript\nRunwayML\ncapcut - from Rajeev\nAdobe Premiere\nFrame - Video collaboration that you use for Upwork etc\nEpidemic Sound - Sound by mood (Sanyam)\nCayla - Artlist\nCayla - Premium Beat\n\nCayla recommmends 1080p / 24 FPS for Youtube"
+    "objectID": "blog/posts/hybrid-deterministic-llm/index.html#ranking-by-difficulty-and-savings",
+    "href": "blog/posts/hybrid-deterministic-llm/index.html#ranking-by-difficulty-and-savings",
+    "title": "AI Harness: mixing deterministic analysis with an LLM for cloud cost savings",
+    "section": "Ranking by difficulty and savings",
+    "text": "Ranking by difficulty and savings\nA list of recommendations sorted only by dollars is not very useful. A $50k idea that needs a quarter of re-architecture is a different thing from a $20k change someone can make this afternoon. Rating each recommendation on both integration difficulty and expected savings lets a team start with the cheap wins and plan the big ones deliberately.\nThe same lesson applies beyond cost tooling: put the model where judgment is needed, and keep it away from anything you need to be able to prove."
   }
 ]
