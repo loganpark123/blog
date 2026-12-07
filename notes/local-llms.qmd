@@ -1,0 +1,33 @@
+---
+title: "Running open-weight LLMs locally with llama.cpp"
+description: "A minimal setup for trying models like Gemma on your own machine."
+---
+
+I run Gemma and other open-weight models locally with [llama.cpp](https://github.com/ggml-org/llama.cpp). It is a quick way to try a model without sending anything to an API.
+
+## Install
+
+On macOS:
+
+```bash
+brew install llama.cpp
+```
+
+## Run a model
+
+llama.cpp can download a GGUF model directly from Hugging Face. Replace the repository with the model you want:
+
+```bash
+llama-cli -hf <hugging-face-repo>
+```
+
+To serve it over an OpenAI-compatible HTTP API:
+
+```bash
+llama-server -hf <hugging-face-repo> --port 8080
+```
+
+## Things to know
+
+- Pick a **quantized** GGUF (for example 4-bit) to fit in memory. Quantization trades a little quality for a lot of size.
+- Check the flags for your installed version with `llama-cli --help`, since they change between releases.

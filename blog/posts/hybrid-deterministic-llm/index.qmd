@@ -1,0 +1,32 @@
+---
+title: "AI Harness: mixing deterministic analysis with an LLM for cloud cost savings"
+description: "Why a Google Cloud cost optimization tool should not be all rules or all LLM."
+date: 2026-12-07
+categories: [LLM, GCP, Cost optimization]
+---
+
+At Cotality I built **AI Harness**, a tool for Google Cloud cost optimization. You point it at a specific GCP project and it returns a list of recommendations, each rated by **how hard it is to integrate** and **how much it is expected to save**. It has saved hundreds of thousands of dollars per year.
+
+This post is about the design choice at its center: it is neither a pile of rules nor a chatbot. It is a hybrid.
+
+## Why not only rules
+
+Deterministic checks are cheap, fast, repeatable and easy to trust. "This resource is idle" or "this workload fits a cheaper option" are questions you can answer with data and code, and you can say exactly why the tool said it. But rules only cover what someone thought to write down, and real projects are messy.
+
+## Why not only an LLM
+
+An LLM can read a project's context and suggest things no rule anticipated. It can also be confidently wrong, and it can give a different answer on a second run. Asking it to produce the numbers is the worst use of it. A savings estimate has to be something you can check.
+
+## The split
+
+The way I think about the division:
+
+- **Deterministic code establishes the facts.** What exists in the project, what it costs, and what the measurable savings are.
+- **The LLM does the judgment.** Interpreting context, proposing options the rules did not cover, and explaining the change in terms an engineer can act on.
+- **Deterministic code checks the LLM.** Anything the model proposes has to be tied back to data before it appears in the list.
+
+## Ranking by difficulty and savings
+
+A list of recommendations sorted only by dollars is not very useful. A \$50k idea that needs a quarter of re-architecture is a different thing from a \$20k change someone can make this afternoon. Rating each recommendation on both integration difficulty and expected savings lets a team start with the cheap wins and plan the big ones deliberately.
+
+The same lesson applies beyond cost tooling: put the model where judgment is needed, and keep it away from anything you need to be able to prove.

@@ -19,7 +19,7 @@ jobs:
         version: 'pre-release'
         
     - name: install other dependencies
-      run: pip install nbformat # you don't need this line, this is unique to hamel
+      run: pip install nbformat
     
     - run: quarto render
     

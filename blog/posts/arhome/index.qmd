@@ -1,6 +1,6 @@
 ---
 title: ARHome
-description: "A Captsone Project"
+description: "Capstone project: a mixed reality interior design application"
 date: 2021-12-01
 ---
 

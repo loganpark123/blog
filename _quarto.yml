@@ -4,11 +4,11 @@ project:
     - blog/posts/arhome/ARHome.pdf
 
 
-exeucte:
+execute:
   eval: false
 
 website:
-  title: "Logans's Blog"
+  title: "Logan Parker"
   image: quarto.png
   page-footer:
     center:
@@ -21,7 +21,7 @@ website:
   twitter-card:
      creator: "@logansparker"
   site-url: "http://blog.logansparker.com/"
-  description: "A collection of blogs and talks on machine learning and data science."
+  description: "Writing on computer vision, 3D reconstruction, applied AI, and building products."
   repo-url: https://github.com/loganpark123/blog
   repo-actions: [edit]
   repo-branch: master
@@ -39,11 +39,9 @@ website:
     # - text: 👨🏽‍💻 About
     #   file: about.qmd
     - text: Projects
-      file: oss/opensource.qmd
+      file: projects.qmd
     # - text: 🍎 Teaching
     #   file: about.qmd
-    - text: Talks 
-      file: talks.qmd
     - text: Notes
       file: notes/index.qmd
     # right:
@@ -62,8 +60,6 @@ website:
         # - section: GitHub Actions
         #   contents: notes/actions/*
         # - notes/docker/index.qmd
-        # - section: fastai
-        #   contents: notes/fastai/*
         # - notes/how-to-learn/index.qmd
         # - section: Jupyter
         #   contents: notes/jupyter/*

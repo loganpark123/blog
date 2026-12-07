@@ -1,0 +1,39 @@
+---
+title: "Projects"
+description: "Things I've built."
+sidebar: false
+---
+
+## At Cotality
+
+**AR scene-reconstruction app.** Product lead and lead developer of an iOS augmented reality app that reconstructs geometry, extracts features, and overlays information that guides the user to capture more. It went from hackathon idea to production use by hundreds of thousands of users across MLS, insurance and inspection.
+
+**Computer vision in production.** Eight computer vision models and CLIP-style vision-language models on Google Cloud Vertex AI, packaged in Docker and serving hundreds of thousands of requests per month. See [Cotality Image Analytics](https://www.cotality.com/products/image-analytics).
+
+**AI Harness.** A hybrid deterministic plus LLM-powered Google Cloud cost optimization tool. Target a GCP project and get recommendations ranked by integration difficulty and expected savings. It has saved hundreds of thousands of dollars per year. [Read more](blog/posts/hybrid-deterministic-llm/index.qmd).
+
+**Novel view synthesis.** Combines interior and exterior imagery into a clean walkthrough video or a controllable game-style environment. [Read more](blog/posts/novel-view-synthesis-walkthroughs/index.qmd).
+
+**Country-scale Gaussian splatting.** As sole engineer, a pipeline that converts 2D imagery of the United States into 3D Gaussian splatting scenes labeled with building footprints, roof types, roof pitch and defensible space. A working prototype in active development.
+
+**Feed-forward 3D reconstruction.** VGGT and Depth Anything 3 style inference in the cloud and on Apple and Android devices. [Read more](blog/posts/feed-forward-3d/index.qmd).
+
+**Floor plans from video.** Software that automatically generates floor plans from walkthrough videos.
+
+**Damage detection and cost analysis.** A home inspection platform built end to end.
+
+## HotSeat
+
+[HotSeat](https://hotseatvip.com) is a React Native and Expo app on Firebase for reservations, seat claims and cover charges at bars and restaurants, with Stripe Connect payments and LiDAR-based venue layouts. [Read more](blog/posts/stripe-connect-standard/index.qmd).
+
+## Earlier
+
+**ARHome.** My capstone: a mixed reality interior design application. [Read the writeup](blog/posts/arhome/index.qmd).
+
+**Honors thesis.** *Increasing Perceived Realism of Mixed Reality Environments Using Diminished Virtual Reality.* [Read it](https://egrove.olemiss.edu/hon_thesis/2644/).
+
+**Local LLMs.** I run Gemma and other open-weight models locally with llama.cpp. See my [notes](notes/local-llms.qmd).
+
+## Patents
+
+Inventor on one issued US patent (US 12,675,672 B1, *Positionless Encoding for Classification and Analysis*) and 12 pending, all assigned to Cotality.

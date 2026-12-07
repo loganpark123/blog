@@ -1,0 +1,25 @@
+---
+title: "From listing photos to an explorable property: novel view synthesis"
+description: "Turning interior and exterior imagery into a walkthrough video or a controllable game-style environment."
+date: 2026-12-07
+categories: [3D reconstruction, Novel view synthesis, Computer vision]
+---
+
+A property is usually described by a handful of photos. At Cotality I built a novel view synthesis system that takes **imagery from both the interior and the exterior** of a property and combines it into one scene you can move through.
+
+## Two outputs
+
+- **A clean walkthrough video.** A smooth, generated camera path through the property, without the shaky motion of a handheld capture.
+- **A game-style environment.** A controllable character that lets you explore the property yourself, going where you want rather than following a fixed path.
+
+## Why novel view synthesis
+
+Novel view synthesis means generating views of a scene from camera positions that were never photographed. Once you can do that reliably, a set of still images stops being the limit on what a viewer can see.
+
+## Why it's hard
+
+- **Joining inside and outside.** Interior and exterior images often share very little visual overlap, so connecting them into one consistent space is not trivial.
+- **Consistency.** Moving through the scene has to feel stable, with no flickering walls or drifting geometry.
+- **Cleanliness.** Raw reconstructions have holes and artifacts, and a walkthrough video exposes every one of them.
+
+This work builds on the rest of my 3D reconstruction work, including pipelines from aerial imagery and LiDAR, feed-forward models, and a prototype that turns 2D imagery of the United States into 3D Gaussian splatting scenes labeled with building footprints, roof types, roof pitch and defensible space.

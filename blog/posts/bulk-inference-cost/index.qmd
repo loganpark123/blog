@@ -1,0 +1,30 @@
+---
+title: "Cutting bulk image inference time and cost by 98%"
+description: "What I look at first when a batch inference pipeline is too slow and too expensive."
+date: 2026-12-07
+categories: [ML engineering, Performance, Cost optimization]
+---
+
+At Cotality I reduced the time and monetary cost of our bulk image inference pipeline by **98%**. The change came from parallelizing both the data handling and the computation. This post covers how I approach the problem in general. It deliberately leaves out internal specifics.
+
+## Start from where the time goes
+
+Batch inference pipelines usually waste time in one of a few places:
+
+1. **Waiting on data.** Downloading and decoding images one at a time while the accelerator sits idle.
+2. **Underused hardware.** Small or uneven batches that leave the GPU or CPU cores mostly empty.
+3. **Serial stages.** Steps that could overlap, such as preprocessing the next batch while the current one runs, but run one after another.
+
+Measuring first tells you which of these you have. Without that you are guessing.
+
+## Parallelize data and computation together
+
+Making the model run faster only helps if the data arrives fast enough, and fast data loading only helps if the compute can use it. Both sides need to be parallel and kept in balance, so neither one starves the other.
+
+## Why time and cost move together
+
+Compute is billed by time. A pipeline that finishes in a fraction of the time on well-utilized hardware usually costs a fraction as much. That is why the best optimization often feels like a product decision: faster results and a smaller bill at once.
+
+## Keep the answers the same
+
+A speedup you can't verify is a risk. Any optimization should come with a check that outputs have not changed, or have changed only within a tolerance you chose in advance. This is the same evaluation-gate habit I use for model releases.

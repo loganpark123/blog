@@ -1,0 +1,36 @@
+---
+title: "Evaluation gates for models and for AI-written code"
+description: "Why every model I ship has to pass a gate, and why I hold agent-written code to the same bar."
+date: 2026-12-07
+categories: [ML, Evaluation, AI agents]
+---
+
+I use AI coding agents (Claude Code and OpenCode) every day. I also work on models that feed banks, mortgage lenders, insurers and appraisal systems, where a wrong answer has a real cost. Those two facts lead to one rule: **nothing reaches users because someone thought it looked right.**
+
+## The setup
+
+Every model I ship is tied to three things that are versioned together:
+
+1. **A dataset version.** The exact images and labels the evaluation ran on.
+2. **A configuration version.** Thresholds, preprocessing, and model weights.
+3. **An evaluation version.** The metrics code itself.
+
+A release candidate runs the evaluation on that triple and has to clear a **gate**: a set of pass/fail conditions agreed before the run. If it fails, it doesn't ship. Nobody gets to eyeball a chart and decide it's probably fine.
+
+## Why version all three
+
+If only the model is versioned, a metric change can come from the data, the config, or the evaluation code, and you cannot tell which. With all three versioned, any result can be reproduced later. That matters more than it sounds. Experiments are cheap to start, especially with agents, and the expensive part is remembering what you learned. Saved data, saved configuration and recorded results mean nothing is lost when you move on to the next task.
+
+## Holding agent output to the same standard
+
+Agents are very good at producing plausible code. Plausible is not the same as correct, so I treat agent-written code like any other contribution:
+
+- It has to be **reviewable**: small diffs, with a reason for each change.
+- It has to be **testable**: if there is no check that would fail when the code is wrong, I write one before trusting it.
+- It goes through the **same gates** as hand-written code.
+
+I also use agents to build the evaluation harnesses themselves, which only works because the gates exist. The harness gives an agent a way to be wrong cheaply, and me a way to find out.
+
+## What a gate looks like in practice
+
+Gates are boring on purpose: a minimum on the metrics that matter for the use case, a maximum on regressions against the currently deployed model, and a check that latency and cost stay within budget. The details change per model. The principle doesn't: **decide what "good enough" means before you see the result.**

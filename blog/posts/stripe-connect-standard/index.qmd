@@ -1,0 +1,26 @@
+---
+title: "Why HotSeat uses Stripe Connect Standard accounts with direct charges"
+description: "Choosing who is the merchant of record in a marketplace, and what that does to your risk."
+date: 2026-12-07
+categories: [HotSeat, Payments, Startups]
+---
+
+[HotSeat](https://hotseatvip.com) moves table reservations, seat claims and cover charges at bars and restaurants from the door to the phone. The first big architecture decision was payments, because it decides who carries the risk.
+
+## The choice
+
+Stripe Connect offers several ways to structure a marketplace. I chose **Standard connected accounts with direct charges**. With direct charges, the payment is made on the venue's own Stripe account, so **each venue is the merchant of record**.
+
+## What that buys a young platform
+
+- **Disputes stay with the venue.** Chargebacks are a normal part of nightlife and dining payments. With direct charges, dispute handling and the related losses sit with the merchant, not with the platform.
+- **Negative balances stay off the platform.** If a venue's account goes negative, that is their account's problem rather than HotSeat's.
+- **Less regulatory surface early on.** Because venues are the sellers, it helps delay sales-tax nexus in each state we operate in. I'm not a tax advisor, and that is a topic to confirm with one.
+
+## The trade-offs
+
+Standard accounts mean the venue has their own Stripe account and dashboard, so onboarding is a bit more work than a fully platform-controlled model. Less control over the checkout experience can also be a drawback. For a startup onboarding venues one at a time, I judged that a good price for keeping the risk away from the platform.
+
+## The rest of the stack
+
+The app is a single React Native and Expo codebase serving iOS and Android on Firebase, with separate development and production projects so changes ship without touching live customer data.

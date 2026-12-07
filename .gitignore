@@ -11,3 +11,5 @@ notes/serving/torchserve/logs
 
 
 /.luarc.json
+
+**/*.quarto_ipynb

@@ -1,0 +1,30 @@
+---
+title: "Feed-forward 3D reconstruction: why a single network pass changes the game"
+description: "Notes on VGGT and Depth Anything 3 style models, and running them in the cloud and on phones."
+date: 2026-12-07
+categories: [3D reconstruction, Computer vision, Edge]
+---
+
+Classic 3D reconstruction pipelines, such as structure from motion followed by multi-view stereo or per-scene optimization, solve a fresh optimization problem for every scene. They can produce excellent results, but they are slow, and that cost lands on every user request.
+
+**Feed-forward** reconstruction models such as VGGT (Visual Geometry Grounded Transformer) and Depth Anything 3 take a different route. A network trained on a large amount of data predicts 3D geometry from images in a single forward pass. Nothing has to be optimized per scene at inference time.
+
+## Why I care
+
+I'm researching and implementing this style of inference for Cotality's capture products. The appeal is practical:
+
+- **Interactive latency.** A forward pass is much easier to fit into a user-facing flow than a long optimization.
+- **Predictable cost.** Compute per request is roughly fixed, so you can plan capacity and price.
+- **One model, many places.** The same capability can run in the cloud and on Apple and Android devices, which is the part that keeps me busy.
+
+## The hard parts
+
+Getting a research model onto a phone is mostly an engineering problem:
+
+- **Size and speed.** Quantization and pruning matter, and each needs to be checked against accuracy rather than assumed.
+- **Conversion.** Different runtimes (Core ML on Apple, other stacks on Android) support different operators, so some parts need rewriting.
+- **Evaluation.** A model that looks fine on a demo scene can fail on the kinds of spaces your users actually scan, so it has to pass gates on realistic data.
+
+## LiDAR or no LiDAR
+
+Some devices have LiDAR and some don't. I build reconstruction pipelines that work either from sparse LiDAR or from depth inferred by a model, so the product behaves the same way across hardware. That also means training, tuning and evaluating the depth models used when LiDAR is not available.
